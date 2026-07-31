@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Partage+ | Mon Compte</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#123441",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#ffb780",
+                    "surface-container-high": "#ccedfe",
+                    "on-secondary-fixed-variant": "#6f3800",
+                    "surface-container": "#d8f2ff",
+                    "error": "#ba1a1a",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#bedfef",
+                    "inverse-on-surface": "#dff4ff",
+                    "tertiary-fixed-dim": "#e7c268",
+                    "on-tertiary-fixed-variant": "#5a4400",
+                    "outline": "#707973",
+                    "on-primary-container": "#a8e7c5",
+                    "background": "#f3faff",
+                    "on-surface-variant": "#404943",
+                    "surface-container-highest": "#c6e8f8",
+                    "secondary": "#8e4e14",
+                    "primary-fixed-dim": "#95d4b3",
+                    "primary-fixed": "#b1f0ce",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#ffab69",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f3faff",
+                    "on-primary-fixed-variant": "#0e5138",
+                    "outline-variant": "#bfc9c1",
+                    "secondary-fixed": "#ffdcc4",
+                    "tertiary": "#5a4400",
+                    "surface": "#f3faff",
+                    "tertiary-fixed": "#ffdf96",
+                    "inverse-primary": "#95d4b3",
+                    "primary-container": "#2d6a4f",
+                    "on-background": "#001f29",
+                    "tertiary-container": "#775b06",
+                    "on-tertiary-container": "#fcd579",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#c6e8f8",
+                    "on-primary-fixed": "#002114",
+                    "surface-container-low": "#e6f6ff",
+                    "on-surface": "#001f29",
+                    "surface-tint": "#2c694e",
+                    "on-tertiary-fixed": "#251a00",
+                    "on-secondary-fixed": "#2f1400",
+                    "on-secondary-container": "#783d01"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "xl": "32px",
+                    "base": "4px",
+                    "gutter": "12px",
+                    "xs": "8px",
+                    "lg": "24px",
+                    "safe-margin": "20px",
+                    "sm": "12px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "title-sm": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "label-caps": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "title-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(191, 201, 193, 0.2);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+<!-- Top AppBar -->
+<header class="sticky top-0 w-full z-50 backdrop-blur-md bg-surface/90 border-b border-outline-variant/20 shadow-sm flex justify-between items-center px-safe-margin py-4">
+<h1 class="font-display-lg text-display-lg font-bold text-primary tracking-tight">Compte</h1>
+<div class="flex gap-4">
+<button class="hover:opacity-80 transition-opacity active:opacity-70 p-2 rounded-full bg-surface-container-low">
+<span class="material-symbols-outlined text-primary">settings</span>
+</button>
+</div>
+</header>
+<main class="max-w-md mx-auto px-safe-margin pt-6 space-y-8">
+<!-- Profile Hero Section -->
+<section class="flex flex-col items-center text-center space-y-4">
+<div class="relative">
+<div class="w-32 h-32 rounded-full border-4 border-primary-fixed overflow-hidden shadow-lg">
+<img class="w-full h-full object-cover" data-alt="A close-up professional portrait of a friendly-looking person with a warm smile, set against a soft, natural blurred park background. The lighting is bright and airy, reflecting a clean light-mode aesthetic with soft greens and whites. The style is modern, approachable, and human-centric, embodying community trust and radical accessibility." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9CoDEAVvnp0xTEB-X1ifoatzopDJLjHWbo6klGZ-XXEIo_nR-LBQ4zyvAqe9PRxw308bIhV5P-Z6idploVRgpM-CV_kAR7EHS7uzgjTpEdqT6BE2LAaYHUsUkX9tWyF0Hhxke9o5vZV5POKyMtxH8MxO0klA-WtOLPzVY0a6UzlyM_1vT2tEF_UpLe3pD1GBSxkDJOd5RQ0EICsmH_59s0uDaKWUgEiJ6rTqSl50i0nAPRvYSF3C_"/>
+</div>
+<div class="absolute bottom-1 right-1 bg-primary text-on-primary w-8 h-8 rounded-full flex items-center justify-center border-2 border-surface">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="space-y-1">
+<h2 class="font-headline-md text-headline-md text-on-surface">Alexandre Dubois</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                    4.9 · Membre depuis 2023
+                </p>
+</div>
+<!-- Impact Grid -->
+<div class="grid grid-cols-2 gap-gutter w-full">
+<div class="glass-card p-4 rounded-xl flex flex-col items-center justify-center shadow-sm">
+<span class="text-primary font-bold text-headline-md">12</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">REPAS SAUVÉS</span>
+</div>
+<div class="glass-card p-4 rounded-xl flex flex-col items-center justify-center shadow-sm">
+<span class="text-secondary font-bold text-headline-md">4.2kg</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">CO2 ÉVITÉ</span>
+</div>
+</div>
+</section>
+<!-- Horizontal Tabs -->
+<section class="sticky top-20 z-40 bg-background/80 backdrop-blur-sm -mx-safe-margin px-safe-margin py-2">
+<div class="flex gap-4 overflow-x-auto hide-scrollbar pb-1">
+<button class="tab-btn px-4 py-2 rounded-full font-title-sm text-title-sm transition-all whitespace-nowrap bg-primary-container text-on-primary-container shadow-sm" id="tab-dons" onclick="switchTab('dons')">
+                    Mes dons
+                </button>
+<button class="tab-btn px-4 py-2 rounded-full font-title-sm text-title-sm transition-all whitespace-nowrap bg-surface-container-high text-on-surface-variant" id="tab-reservations" onclick="switchTab('reservations')">
+                    Mes réservations
+                </button>
+<button class="tab-btn px-4 py-2 rounded-full font-title-sm text-title-sm transition-all whitespace-nowrap bg-surface-container-high text-on-surface-variant" id="tab-historique" onclick="switchTab('historique')">
+                    Historique
+                </button>
+</div>
+</section>
+<!-- Content Lists -->
+<section class="tab-content space-y-4" id="dons-content">
+<!-- Item Card: Available -->
+<div class="glass-card rounded-xl p-4 flex gap-4 hover:shadow-md transition-shadow cursor-pointer">
+<div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A basket of fresh organic apples and pears, presented on a wooden table with soft morning light. The setting is a bright, airy kitchen with clean white tiling. The mood is fresh, wholesome, and sustainable, emphasizing the eco-conscious low-ink digital philosophy of the brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzBHidftHqYmctzd59Wvvi54qjpb_HDR7JHdGzBNcuOKp4oogNOw2wPQRAwOX6XQPmLn_xyiIXRkEty8E5sYbMTy2mHwfa-mkxvdx4S3a8-bG9Koi_H9GgbEUJ1EWZMfFjUfZ-fPVUwYfC-WUv-0KqQbBX4EaDUeBNDtmV5OcBW0oSnEISYFDR6SYo2Dur7qo_g5tvYCH_dgknx6YYuKHEMbpwIkIcEKcEXr8beMDz8jSwxvzG8JQz"/>
+</div>
+<div class="flex-grow flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="font-title-sm text-title-sm text-on-surface">Panier de fruits bio</h3>
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-caps text-[10px]">DISPONIBLE</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">À récupérer avant 19h</p>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+<span class="text-[12px] font-body-sm">350m · Lyon 03</span>
+</div>
+</div>
+</div>
+<!-- Item Card: Reserved -->
+<div class="glass-card rounded-xl p-4 flex gap-4 hover:shadow-md transition-shadow cursor-pointer opacity-90 border-l-4 border-secondary-container">
+<div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A stack of freshly baked artisanal sourdough bread wrapped in clean linen. The aesthetic is tactile and warm, with high-key lighting that emphasizes the golden crust. The background is a minimalist, modern countertop, creating an atmosphere of safety, reliability, and community care." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBx1Lv1YDhYoelNXS05Tjy-8i-Q0rgazj6xD4mJmS00LuNL6gvZs-jwpjezuI5PEarCqtUFCy7OG4_oeju4IFC9ohCYNdg1F3NCn4xMHdXvEdHnFuEW86HXtzCh3B9HAaTsnWwOlt944n2ERRxoBx8DOUggSbFVLjw0lkbiSI4i-DUeJ8dt1j0HS95CkjLMfPcPR7cONnkDsadOsdB8Vaz0lFjji1vd_mBGsuKN1BKb5a-NFDIQTR4i"/>
+</div>
+<div class="flex-grow flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="font-title-sm text-title-sm text-on-surface">Pains de campagne</h3>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-caps text-[10px]">RÉSERVÉ</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Réservé par Marie L.</p>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span class="text-[12px] font-body-sm">RDV à 18:30 aujourd'hui</span>
+</div>
+</div>
+</div>
+<!-- Item Card: Draft/Inactive -->
+<div class="glass-card rounded-xl p-4 flex gap-4 hover:shadow-md transition-shadow cursor-pointer opacity-70">
+<div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0 grayscale">
+<img class="w-full h-full object-cover" data-alt="A clean, unopened carton of organic milk and yogurt on a simple white surface. The lighting is diffused and professional, adhering to a modern soft-minimalist style. The scene is grounded and reliable, promoting a sense of communal trust and radical accessibility in resource sharing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC3835YQr6yHSiITi59vSEWh8jZsBypIQ2P0rfG9yHK_d0YXs1Jhu_Pz35dhFFgoJSdX8jIO1AbXtiMDwSyv4TUMkeZrnosL9ihCffGRuTophvAEZ0YT817_Bo0bXs67ATRFBTl8e89o-Mv83CIYXV7vQM8-Jh6-gxIgSJ747kRlqyITp4QU0GEd4klifxVFUhUqImmqwEWCR-OBt97dGYbUq98UILRkggOwG1ETSlXuHtKI16N-_P"/>
+</div>
+<div class="flex-grow flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="font-title-sm text-title-sm text-on-surface">Produits laitiers</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label-caps text-[10px]">ARCHIVÉ</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Expire demain</p>
+</div>
+<button class="text-primary font-title-sm text-[12px] flex items-center self-end">Réactiver <span class="material-symbols-outlined text-[16px]">chevron_right</span></button>
+</div>
+</div>
+</section>
+<!-- Other content sections (hidden by default) -->
+<section class="tab-content hidden space-y-4" id="reservations-content">
+<div class="flex flex-col items-center justify-center py-12 text-center space-y-4 opacity-60">
+<span class="material-symbols-outlined text-[64px] text-outline-variant">shopping_basket</span>
+<p class="font-body-lg text-body-lg">Aucune réservation en cours</p>
+<button class="px-6 py-2 bg-primary text-on-primary rounded-full font-title-sm">Explorer les dons</button>
+</div>
+</section>
+<section class="tab-content hidden space-y-4" id="historique-content">
+<div class="glass-card rounded-xl p-4 flex gap-4 opacity-75">
+<div class="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 grayscale">
+<img class="w-full h-full object-cover" data-alt="A box of leftover pastries like croissants and muffins from a local bakery, presented in a minimal, eco-friendly paper box. The scene is bright and airy, with a focus on high-quality textures and soft shadows. The overall feel is one of positive environmental impact and community connection." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfTod6NpK79dtQxffCBHHsRX7s2c3EQZ4WqFSKIgKt_OONMGoX_B2xEY271CjLZ2rm2Mg8HeGLZqCSGdei3c_TvN6k4bTxEbiOqAq7UTug33QkiaQ7GVUyzdlL4pgtxk_z91errSa5VyXG14q3m4D9QT2Gv51LX99-nDYqo64rWinoXsHOsU7YLrNLCUmzBb3Gqbq3sQFZ8rUfUfMlFZbraTjO1xY67wJfAsfDmlHtydmTJiirVyBe"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between">
+<h3 class="font-title-sm text-title-sm">Lot de viennoiseries</h3>
+<span class="text-on-surface-variant font-body-sm">12 Oct.</span>
+</div>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span class="font-label-caps text-[10px]">RÉCUPÉRÉ</span>
+</div>
+</div>
+</div>
+<div class="glass-card rounded-xl p-4 flex gap-4 opacity-75">
+<div class="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 grayscale">
+<img class="w-full h-full object-cover" data-alt="Sustainable kitchen resources like bags of flour and sugar on a bright, minimalist wooden shelf. The lighting is crisp and modern, reflecting a clean and functional digital environment. The image communicates a reliable utility for a community-focused neighborhood sharing app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-auunUfGWJjB0S6fgvdUrNjjQH3fBV79kPdtZdUuEcSQIeYLLk4iLrQoSOt3I1ALa1SKV9wMru3PNlUGn7DvgwqikBe8X8Ro4SXrl1rfSjzsxklytkLtENZ9G5yutyCM0Qm8l4bttn1fOR82C6pC0YjWSvuiyQ1qfXOpIySz5DIC_-wq_WjtgrJG8J-DPW3QvDW-AtXnYDu4_Jlitc_d5aJl4uIB5BYcwYTtATrXUzojqaarf5jXg"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between">
+<h3 class="font-title-sm text-title-sm">Épicerie diverse</h3>
+<span class="text-on-surface-variant font-body-sm">08 Oct.</span>
+</div>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span class="font-label-caps text-[10px]">RÉCUPÉRÉ</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-safe-margin pb-6 pt-3 bg-surface/90 border-t border-outline-variant/30 backdrop-blur-md shadow-sm">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">home_pin</span>
+<span class="font-body-sm text-[10px]">Explorer</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-body-sm text-[10px]">Donner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-body-sm text-[10px]">Alertes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold bg-primary-container/20 rounded-xl px-3 py-1 active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-body-sm text-[10px]">Compte</span>
+</a>
+</nav>
+<script>
+        function switchTab(tabId) {
+            // Hide all content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            // Reset all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-primary-container', 'text-on-primary-container', 'shadow-sm');
+                btn.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+            });
+
+            // Show selected content
+            document.getElementById(tabId + '-content').classList.remove('hidden');
+            // Style active button
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.classList.add('bg-primary-container', 'text-on-primary-container', 'shadow-sm');
+            activeBtn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+        }
+
+        // Add some subtle interaction for hover states on cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.98)';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'scale(1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Partage+ - Détails du Don</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#123441",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#ffb780",
+                        "surface-container-high": "#ccedfe",
+                        "on-secondary-fixed-variant": "#6f3800",
+                        "surface-container": "#d8f2ff",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#bedfef",
+                        "inverse-on-surface": "#dff4ff",
+                        "tertiary-fixed-dim": "#e7c268",
+                        "on-tertiary-fixed-variant": "#5a4400",
+                        "outline": "#707973",
+                        "on-primary-container": "#a8e7c5",
+                        "background": "#f3faff",
+                        "on-surface-variant": "#404943",
+                        "surface-container-highest": "#c6e8f8",
+                        "secondary": "#8e4e14",
+                        "primary-fixed-dim": "#95d4b3",
+                        "primary-fixed": "#b1f0ce",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#ffab69",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f3faff",
+                        "on-primary-fixed-variant": "#0e5138",
+                        "outline-variant": "#bfc9c1",
+                        "secondary-fixed": "#ffdcc4",
+                        "tertiary": "#5a4400",
+                        "surface": "#f3faff",
+                        "tertiary-fixed": "#ffdf96",
+                        "inverse-primary": "#95d4b3",
+                        "primary-container": "#2d6a4f",
+                        "on-background": "#001f29",
+                        "tertiary-container": "#775b06",
+                        "on-tertiary-container": "#fcd579",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#c6e8f8",
+                        "on-primary-fixed": "#002114",
+                        "surface-container-low": "#e6f6ff",
+                        "on-surface": "#001f29",
+                        "surface-tint": "#2c694e",
+                        "on-tertiary-fixed": "#251a00",
+                        "on-secondary-fixed": "#2f1400",
+                        "on-secondary-container": "#783d01"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xl": "32px",
+                        "base": "4px",
+                        "gutter": "12px",
+                        "xs": "8px",
+                        "lg": "24px",
+                        "safe-margin": "20px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "title-sm": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "title-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            background-color: #f3faff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .safe-pb {
+            padding-bottom: calc(env(safe-area-inset-bottom) + 100px);
+        }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 w-full z-50 backdrop-blur-md bg-surface/90 dark:bg-on-background/90 border-b border-outline-variant/20 shadow-sm">
+<div class="flex justify-between items-center px-safe-margin py-4 w-full">
+<button class="hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-display-lg text-headline-md font-bold text-primary dark:text-primary-fixed tracking-tight">Détails</h1>
+<button class="hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">share</span>
+</button>
+</div>
+</header>
+<main class="safe-pb">
+<!-- Hero Image Section -->
+<section class="relative w-full aspect-square overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A clean, high-resolution lifestyle photograph of a neatly packed canvas tote bag filled with folded high-quality clothes, primarily sweaters and denim, sitting on a sunlit wooden bench in a minimalist park setting. The lighting is soft and golden, characteristic of a warm late afternoon. The overall aesthetic is eco-conscious and optimistic, using a primary green and white color palette to reflect communal trust and environmental care." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoECgxxghtXStkpn9Y_u-HmMsKz6RXOXqKI45kOavfPs2LD3PThvXhRC6CASp9BOOqhmVnNPwOBF8HDELXrBrepYYIMlH0SL5F_L2SZJNYnZHdbKb-C8TS_TOoTUMziUoVZi1_nBATtXVv8NusESJmjqxQ7zD2KX2qCO3BC3RhtpfOuzZQZVQepMwvLnWDW1m6UXZq7Cl3lnhHwqcT9ty9Par9I-St11CFM0kMN9lOSkVV0RY1bt-7"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="bg-primary px-3 py-1 rounded-full text-white font-label-caps text-label-caps uppercase tracking-wider">Vêtements</span>
+<span class="bg-surface-container-highest/80 backdrop-blur-md px-3 py-1 rounded-full text-primary font-label-caps text-label-caps flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                    Disponible
+                </span>
+</div>
+</section>
+<!-- Main Content -->
+<div class="px-safe-margin -mt-6 relative z-10">
+<!-- Title Card -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant/10">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Sac de vêtements mixtes (Taille M)</h2>
+<div class="flex items-center gap-4 text-on-surface-variant font-body-sm text-body-sm mb-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[18px]">location_on</span>
+<span>1.2 km</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[18px]">schedule</span>
+<span>8 min en vélo</span>
+</div>
+</div>
+<div class="h-px w-full bg-outline-variant/30 mb-4"></div>
+<!-- Donor Profile -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A close-up portrait of a friendly-looking person with a warm, authentic smile, representing a reliable community donor. The lighting is bright and natural, set in a soft-focus garden background. The visual style is clean and professional, using soft-minimalist tones to evoke trust and communal safety." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRcuX8XJe4gXKfoMds5L3nADrB3WqpcR5FRyHUsl-EPEdMWHUSwCsodb1qRzjS4HTAnDBe22mAaWo2_0F7n5nQaXi9X3Bb-zNmbBjyghghViklCeMpSvirG_LHDlMUWz23Y0mWg9nKiUK6mz2qcoOGi2wQhhyXOHKO30qB08_QWafXLHaJT-dLVKZFySJg7u1IxzEzkt14LM2QWOfWRC7y2qZH4MMmu27kyU1LJ5DekHxqhKRk8DAL"/>
+</div>
+<div>
+<p class="font-title-sm text-title-sm text-on-surface">Marie D.</p>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined fill-icon text-secondary text-[14px]">star</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">4.9 (12 dons)</span>
+</div>
+</div>
+</div>
+<button class="text-primary font-label-caps text-label-caps border-2 border-primary/20 px-4 py-2 rounded-full hover:bg-primary-container/10 transition-colors">
+                        VOIR PROFIL
+                    </button>
+</div>
+</div>
+<!-- Description -->
+<section class="mt-lg">
+<h3 class="font-title-sm text-title-sm text-on-surface mb-xs">Description</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                    Bonjour les voisins ! Je donne un sac contenant plusieurs pulls d'hiver et quelques jeans en excellent état. Tout a été lavé. C'est du prêt-à-porter de taille M principalement. À venir récupérer rapidement près du parc.
+                </p>
+</section>
+<!-- Map Snippet -->
+<section class="mt-lg">
+<div class="flex justify-between items-center mb-xs">
+<h3 class="font-title-sm text-title-sm text-on-surface">Localisation approximative</h3>
+<span class="text-primary font-label-caps text-label-caps">LYON, FR</span>
+</div>
+<div class="w-full h-40 rounded-xl overflow-hidden border border-outline-variant/20 relative shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A stylized minimalist map snippet of a neighborhood in Lyon, France, using a soft color palette of greens and light blues. A circular 'Primary Green' semi-transparent area indicates the general location of the item without showing the exact address, maintaining privacy while giving context. The map is clean, with 8pt grid-based geometry." data-location="Lyon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC7jZKVW_1mtflQvCXVo_si-s04mlCWPGLlzU7OblhZ07l-i5LjrI0HZMZLAjVF6ha8rP3PdfRFgUlFqgar75I-JeeKW8x9YG4E0q-D6S59SNoye8UvL0T6mIxUWC425grnaEWdvYaYGOzWjU4Ybs8ZZ3Hp24QP5lWi68y-ueOe0Al5z4zW6cCY868X70aWmsy_jfoA7pba-JamF1NIns6EdMvg6tTc-UwveIbVmj2ba7D7g4Z9Xev"/>
+<!-- Marker Overlay -->
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center animate-pulse">
+<div class="w-4 h-4 bg-primary rounded-full border-2 border-white"></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 w-full z-50 px-safe-margin pb-8 pt-4 bg-surface/90 glass-nav border-t border-outline-variant/10">
+<button class="w-full bg-primary text-white font-title-sm text-title-sm py-4 rounded-xl shadow-lg active:scale-[0.98] transition-transform duration-200 flex items-center justify-center gap-3">
+<span class="material-symbols-outlined fill-icon">check_circle</span>
+            Réserver ce don
+        </button>
+</div>
+<!-- Persistent Bottom Nav Shell -->
+<nav class="fixed bottom-0 left-0 w-full z-[60] flex justify-around items-center px-safe-margin pb-2 pt-1 bg-surface/95 border-t border-outline-variant/10 md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant transition-colors py-2 px-3" href="#">
+<span class="material-symbols-outlined">home_pin</span>
+<span class="text-[10px] mt-1 font-semibold">Explorer</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant transition-colors py-2 px-3" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="text-[10px] mt-1 font-semibold">Donner</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant transition-colors py-2 px-3" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="text-[10px] mt-1 font-semibold">Alertes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant transition-colors py-2 px-3" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] mt-1 font-semibold">Compte</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for the reservation button
+        const reserveBtn = document.querySelector('button.bg-primary');
+        reserveBtn.addEventListener('click', () => {
+            reserveBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Réservation...';
+            setTimeout(() => {
+                reserveBtn.classList.remove('bg-primary');
+                reserveBtn.classList.add('bg-primary-container');
+                reserveBtn.innerHTML = '<span class="material-symbols-outlined fill-icon">verified</span> Réservé !';
+            }, 1500);
+        });
+
+        // Simple scroll behavior for top bar shadow
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 10) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body></html>

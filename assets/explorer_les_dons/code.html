@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Partage+ | Explorer</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#123441",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#ffb780",
+                    "surface-container-high": "#ccedfe",
+                    "on-secondary-fixed-variant": "#6f3800",
+                    "surface-container": "#d8f2ff",
+                    "error": "#ba1a1a",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#bedfef",
+                    "inverse-on-surface": "#dff4ff",
+                    "tertiary-fixed-dim": "#e7c268",
+                    "on-tertiary-fixed-variant": "#5a4400",
+                    "outline": "#707973",
+                    "on-primary-container": "#a8e7c5",
+                    "background": "#f3faff",
+                    "on-surface-variant": "#404943",
+                    "surface-container-highest": "#c6e8f8",
+                    "secondary": "#8e4e14",
+                    "primary-fixed-dim": "#95d4b3",
+                    "primary-fixed": "#b1f0ce",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#ffab69",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f3faff",
+                    "on-primary-fixed-variant": "#0e5138",
+                    "outline-variant": "#bfc9c1",
+                    "secondary-fixed": "#ffdcc4",
+                    "tertiary": "#5a4400",
+                    "surface": "#f3faff",
+                    "tertiary-fixed": "#ffdf96",
+                    "inverse-primary": "#95d4b3",
+                    "primary-container": "#2d6a4f",
+                    "on-background": "#001f29",
+                    "tertiary-container": "#775b06",
+                    "on-tertiary-container": "#fcd579",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#c6e8f8",
+                    "on-primary-fixed": "#002114",
+                    "surface-container-low": "#e6f6ff",
+                    "on-surface": "#001f29",
+                    "surface-tint": "#2c694e",
+                    "on-tertiary-fixed": "#251a00",
+                    "on-secondary-fixed": "#2f1400",
+                    "on-secondary-container": "#783d01"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "xl": "32px",
+                    "base": "4px",
+                    "gutter": "12px",
+                    "xs": "8px",
+                    "lg": "24px",
+                    "safe-margin": "20px",
+                    "sm": "12px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "title-sm": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "label-caps": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "title-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f3faff;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bfc9c1;
+            border-radius: 10px;
+        }
+        .view-transition {
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+        .marker-bounce {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-5px);}
+            60% {transform: translateY(-3px);}
+        }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- Top AppBar -->
+<header class="sticky top-0 w-full z-50 backdrop-blur-md bg-surface/90 dark:bg-on-background/90 shadow-sm border-b border-outline-variant/20">
+<div class="flex justify-between items-center px-safe-margin py-4 w-full">
+<div class="flex items-center gap-3">
+<button class="hover:opacity-80 transition-opacity active:opacity-70">
+<span class="material-symbols-outlined text-primary text-2xl">menu</span>
+</button>
+<h1 class="font-display-lg text-display-lg font-bold text-primary dark:text-primary-fixed tracking-tight">Partage+</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:opacity-80 transition-opacity active:opacity-70">
+<span class="material-symbols-outlined text-primary text-2xl">filter_list</span>
+</button>
+</div>
+</div>
+</header>
+<main class="relative min-h-[calc(100vh-144px)]">
+<!-- Search & Toggle Section -->
+<div class="sticky top-[72px] z-40 bg-surface/80 backdrop-blur-md px-safe-margin py-4 space-y-4">
+<div class="relative flex items-center bg-surface-container-low rounded-xl px-4 py-3 shadow-sm border border-outline-variant/10">
+<span class="material-symbols-outlined text-outline mr-3">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-lg w-full placeholder:text-outline-variant" placeholder="Rechercher des dons..." type="text"/>
+</div>
+<div class="flex bg-surface-container-high rounded-full p-1 w-full max-w-xs mx-auto">
+<button class="flex-1 flex items-center justify-center gap-2 py-2 rounded-full transition-all duration-300 bg-primary text-on-primary font-semibold shadow-sm" id="map-btn" onclick="toggleView('map')">
+<span class="material-symbols-outlined text-sm">map</span>
+<span class="text-label-caps">Carte</span>
+</button>
+<button class="flex-1 flex items-center justify-center gap-2 py-2 rounded-full transition-all duration-300 text-on-surface-variant font-medium" id="list-btn" onclick="toggleView('list')">
+<span class="material-symbols-outlined text-sm">list</span>
+<span class="text-label-caps">Liste</span>
+</button>
+</div>
+</div>
+<!-- View Containers -->
+<div class="view-transition absolute inset-0 h-[calc(100vh-230px)] z-0" id="map-view">
+<div class="relative w-full h-full bg-surface-dim overflow-hidden">
+<!-- Map Placeholder -->
+<div class="w-full h-full grayscale opacity-40" data-location="Paris, France" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCHM1RXfgumIQ1-hNQYUfeZXjakQkckSdGcXSd8QFtNlutx6_3huyMKyrRHmqnuNk5SWmyewzMqsJktHMojwYLNJTWBQLDRjqz08MhLwitD4fg9tTVpemxp_X5OE8Bw-RLSKY4a-iQSfaTNr_iOuvXtZFm279sNOuRKeMkJZMqWbb7XW7U-7B5jF55MPz4AzDqF3YjDmVdoS53BadzExQcmpGHw2ktnb-zWCzbk0_R2IvE5wANSgKUJ')"></div>
+<!-- Custom Markers -->
+<div class="absolute top-1/4 left-1/3 marker-bounce">
+<div class="flex flex-col items-center">
+<div class="bg-primary-container p-2 rounded-full shadow-lg border-2 border-white">
+<span class="material-symbols-outlined text-on-primary-container text-xl" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+<div class="w-1 h-2 bg-primary-container"></div>
+</div>
+</div>
+<div class="absolute top-1/2 left-2/3 marker-bounce" style="animation-delay: 0.2s;">
+<div class="flex flex-col items-center">
+<div class="bg-secondary-container p-2 rounded-full shadow-lg border-2 border-white">
+<span class="material-symbols-outlined text-on-secondary-container text-xl" style="font-variation-settings: 'FILL' 1;">apparel</span>
+</div>
+<div class="w-1 h-2 bg-secondary-container"></div>
+</div>
+</div>
+<div class="absolute bottom-1/4 left-1/2 marker-bounce" style="animation-delay: 0.4s;">
+<div class="flex flex-col items-center">
+<div class="bg-tertiary-container p-2 rounded-full shadow-lg border-2 border-white">
+<span class="material-symbols-outlined text-on-tertiary-container text-xl" style="font-variation-settings: 'FILL' 1;">category</span>
+</div>
+<div class="w-1 h-2 bg-tertiary-container"></div>
+</div>
+</div>
+<!-- Floating Info Card (Bottom) -->
+<div class="absolute bottom-6 left-safe-margin right-safe-margin">
+<div class="bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-xl flex items-center gap-4 border border-outline-variant/20">
+<div class="w-16 h-16 rounded-xl bg-cover bg-center shrink-0" data-alt="Close up of a wooden basket filled with vibrant fresh organic vegetables like carrots, lettuce, and tomatoes sitting on a rustic table in a soft morning light setting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA3wBcDbauJ6IsE7unsaweGEK4_1oEpwHFT-Tk47Kg2UCvDPjpQq6cfww4w4yHcWce93h7Y3FnkZpDkG9CrNEwGbPIjVTKHuusLEOpxc4gIW1pgyFnHf_pVQc1pSlJFhUim3_yUmPNp4eYm77h-MElAVzu-3h0btB55WoK93CR1kg37NEiQ1Yus5odt0JHnzUAU-ldfsLaa3kAums7V_zEztbk8u2B_0IC9xkiDpGA83IBL3cPa84Ac')"></div>
+<div class="flex-1">
+<h3 class="font-title-sm text-on-surface">Panier de légumes bio</h3>
+<p class="text-body-sm text-outline">500m • Expire dans 2h</p>
+</div>
+<button class="bg-primary text-on-primary w-10 h-10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="view-transition opacity-0 pointer-events-none absolute inset-0 px-safe-margin py-4 grid grid-cols-1 md:grid-cols-2 gap-4 pb-24 overflow-y-auto" id="list-view">
+<!-- List Cards -->
+<div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-outline-variant/10 group active:scale-[0.98] transition-transform">
+<div class="relative h-48">
+<div class="w-full h-full bg-cover bg-center" data-alt="A medium shot of an assortment of fresh organic fruits and vegetables in a light-colored woven basket, positioned on a clean white kitchen counter. The scene is bright and airy with natural sunlight streaming in, using a soft pastel green and white color palette." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD7dSDZuLIcWF5aKIVmL99Up1X4r_Qzqup1wq8HiU9X6WRA2OuRj4tpQsIy17xxgEOy8N2cX3dfJle6GL8bSYLx-cxpmzAh3iTPoLPl5yr_fajssH0ebEBuzJcYJZ02-VLorpCPL8d_oTE8QJvdUtwB_9-B6kCy2wOcL9grRB9NodNYNmtdCLUeceg40ZapLnm2k2Q8sU2DyKUR3WfI6TphsaEQCXLxsEwhMYoJ5uo3b2wZoYOvOtIr')"></div>
+<div class="absolute top-3 left-3 bg-primary-container text-on-primary-container px-3 py-1 rounded-full text-label-caps font-bold">ALIMENTATION</div>
+</div>
+<div class="p-4 space-y-2">
+<div class="flex justify-between items-start">
+<h3 class="font-title-sm text-on-surface">Panier de légumes bio</h3>
+<span class="text-primary font-bold text-body-sm">Gratuit</span>
+</div>
+<div class="flex items-center gap-3 text-outline text-body-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">near_me</span>
+<span>500m</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>2h restants</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-outline-variant/10 group active:scale-[0.98] transition-transform">
+<div class="relative h-48">
+<div class="w-full h-full bg-cover bg-center" data-alt="A neatly folded pile of high-quality winter clothing, including a thick wool sweater and a warm scarf, presented on a light wood surface. The lighting is warm and cozy, emphasizing the textures of the fabric, following a soft-minimalism design style with earthy tones." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC9yA0vxQmZYS5_M0AoQKq1pAzeTivjpQ4yK86UWjtUY0Z7r5-Gjv1h-GCep00u7yuSluGiByIjL12xI3uTTs0VAXoLlyg3MqVtEMDASMPloqm-Gi6L_hYO5SxvC2bSDp9-9Q3CBldgfi3YDP9tJLI_6wrcm-rAEGrPTdex8pEDFS-fW_Bh97aDBaBgfWqL0wPNsAvrVJY0KdjzoItn86qQFqAn8vY8tpVj9fKiwhvbA_vnVTNAzsUj')"></div>
+<div class="absolute top-3 left-3 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-label-caps font-bold">VÊTEMENTS</div>
+</div>
+<div class="p-4 space-y-2">
+<div class="flex justify-between items-start">
+<h3 class="font-title-sm text-on-surface">Manteau d'hiver T.M</h3>
+<span class="text-primary font-bold text-body-sm">Gratuit</span>
+</div>
+<div class="flex items-center gap-3 text-outline text-body-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">near_me</span>
+<span>1.2km</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>Aujourd'hui</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-outline-variant/10 group active:scale-[0.98] transition-transform">
+<div class="relative h-48">
+<div class="w-full h-full bg-cover bg-center" data-alt="A collection of various household items like a ceramic lamp, a stack of books, and a small potted plant, arranged aesthetically on a minimalist shelf. The lighting is soft and natural, creating an atmosphere of trust and community sharing." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAbs2cGJYFjZqQcOI5xzL_N3sJJRgyDeMX_4v-j5n35bgvJpMOWoP4WqnkTQHVtuvRYCmYWf8AaVw50zg0up9etlROLEgheIWoeNMrYe09kS26v2vcGcuU1imUeSKKN6pL0J2wiPFQhD1psOSSM6WS9xUXNfTHPe-92247tr2h71qK2Tq9Jlj8vXl4a-8wwLgTgWIdYMA4WxRs-7FfMA9gq1D-EkXX_kuSwFyic1qL9LQ5Lo12lDJ80')"></div>
+<div class="absolute top-3 left-3 bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded-full text-label-caps font-bold">OBJETS</div>
+</div>
+<div class="p-4 space-y-2">
+<div class="flex justify-between items-start">
+<h3 class="font-title-sm text-on-surface">Lot de livres de cuisine</h3>
+<span class="text-primary font-bold text-body-sm">Gratuit</span>
+</div>
+<div class="flex items-center gap-3 text-outline text-body-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">near_me</span>
+<span>800m</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>3j restants</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-outline-variant/10 group active:scale-[0.98] transition-transform">
+<div class="relative h-48">
+<div class="w-full h-full bg-cover bg-center" data-alt="A basket containing various non-perishable food items like pasta boxes and canned goods, neatly organized and ready for community donation. Bright, clean light highlights the reliability and safety of the resource, using primary greens and soft whites." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDXbZujunkKTujwkvIaWuRLWoN7erwkeVMNAea51KqpawQKTUfgrHX73oeq9nqD96E1FVUNwGW3u7bbMUYH6q3d7vrDzUeiwRuo5ggyTNguIUYGE10yMGpGF4tO8hnJaGKInROPcN3vT1yx62Dzhx3ElP5-bw2HglrzeHldwJPijFfIkByX8OQ0t8JAzUwZA9EuhyRzA2ViI-uD5MWunzSzvP6UaX6cI8PnShV-XvMwRfecG2eWkqUD')"></div>
+<div class="absolute top-3 left-3 bg-primary-container text-on-primary-container px-3 py-1 rounded-full text-label-caps font-bold">ALIMENTATION</div>
+</div>
+<div class="p-4 space-y-2">
+<div class="flex justify-between items-start">
+<h3 class="font-title-sm text-on-surface">Produits d'épicerie</h3>
+<span class="text-primary font-bold text-body-sm">Gratuit</span>
+</div>
+<div class="flex items-center gap-3 text-outline text-body-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">near_me</span>
+<span>2.5km</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>12h restants</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for adding donation -->
+<button class="fixed bottom-28 right-6 w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-lg flex items-center justify-center z-50 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-safe-margin pb-6 pt-3 bg-surface/90 dark:bg-on-background/90 backdrop-blur-md border-t border-outline-variant/30 shadow-sm">
+<div class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed font-bold bg-primary-container/20 rounded-xl px-3 py-1 hover:bg-surface-container-high transition-colors active:scale-95 duration-200 cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home_pin</span>
+<span class="font-body-sm text-body-sm">Explorer</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-200 cursor-pointer">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-body-sm text-body-sm">Donner</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-200 cursor-pointer">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-body-sm text-body-sm">Alertes</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-200 cursor-pointer">
+<span class="material-symbols-outlined">person</span>
+<span class="font-body-sm text-body-sm">Compte</span>
+</div>
+</nav>
+<script>
+        function toggleView(view) {
+            const mapBtn = document.getElementById('map-btn');
+            const listBtn = document.getElementById('list-btn');
+            const mapView = document.getElementById('map-view');
+            const listView = document.getElementById('list-view');
+
+            if (view === 'map') {
+                mapBtn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm', 'font-semibold');
+                mapBtn.classList.remove('text-on-surface-variant', 'font-medium');
+                listBtn.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm', 'font-semibold');
+                listBtn.classList.add('text-on-surface-variant', 'font-medium');
+
+                mapView.classList.remove('opacity-0', 'pointer-events-none');
+                listView.classList.add('opacity-0', 'pointer-events-none');
+            } else {
+                listBtn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm', 'font-semibold');
+                listBtn.classList.remove('text-on-surface-variant', 'font-medium');
+                mapBtn.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm', 'font-semibold');
+                mapBtn.classList.add('text-on-surface-variant', 'font-medium');
+
+                listView.classList.remove('opacity-0', 'pointer-events-none');
+                mapView.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        // Simple touch feedback micro-interactions
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('touchstart', () => {
+                btn.classList.add('scale-95');
+            });
+            btn.addEventListener('touchend', () => {
+                btn.classList.remove('scale-95');
+            });
+        });
+    </script>
+</body></html>
