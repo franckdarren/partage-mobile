@@ -21,8 +21,12 @@ abstract final class AppRadius {
   /// Chips, marqueurs de carte, pastilles de statut : forme pilule.
   static const double full = 9999;
 
+  static const BorderRadius smRadius = BorderRadius.all(Radius.circular(sm));
   static const BorderRadius buttonRadius = BorderRadius.all(
     Radius.circular(button),
+  );
+  static const BorderRadius vignetteRadius = BorderRadius.all(
+    Radius.circular(8),
   );
   static const BorderRadius cardRadius = BorderRadius.all(
     Radius.circular(card),

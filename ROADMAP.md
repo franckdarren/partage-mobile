@@ -386,7 +386,18 @@ Miroirs `freezed` des entités ci-dessus + champs calculés client (`distanceMet
 
 ---
 
-#### Phase 1 · Design system Flutter — **9 j**
+#### Phase 1 · Design system Flutter — **9 j** — ✅ **LIVRÉE (31/07/2026)**
+
+> **Livré** : thèmes de composants complets pour les deux palettes, 14 composants
+> partagés, navigation 4 onglets avec préservation d'état, galerie de validation
+> (`/debug/design-system`, flavor `dev` uniquement).
+> Vérifié : `flutter analyze` propre, **36 tests au vert**, APK `dev` construit.
+>
+> **`ImpactStatCard` volontairement non construite** — les statistiques d'impact
+> sont reportées en v1.1 (§4).
+>
+> **Restant** : validation visuelle de la galerie contre les PNG par le designer,
+> dans les deux thèmes. C'est le point de contrôle qui autorise la Phase 3.
 
 **Tâches**
 - `[M]` `app_colors.dart` : `ColorScheme` clair (§6.1) **et sombre** (§6.5) + couleurs de catégories déclinées dans les deux thèmes.

@@ -135,11 +135,47 @@ Chaque écran doit être validé dans les **deux** thèmes avant d'être consid�
 
 ### Couleurs de catégorie
 
-| Catégorie | Fond | Texte |
+**Identiques dans les deux thèmes** — ce sont des repères de marque, pas des surfaces tonales. Un marqueur « alimentation » doit rester le même vert en clair comme en sombre, sinon l'utilisateur perd son repère sur la carte.
+
+Elles sont exposées par l'extension de thème `CategoryColors`, **et non** par les rôles `primaryContainer` / `secondaryContainer` / `tertiaryContainer` : ces derniers suivent la dérivation Material 3 normale, pour que les composants Material standard restent corrects dans chaque thème.
+
+```dart
+final categories = Theme.of(context).extension<CategoryColors>()!;
+// ou, plus simplement :
+final fond = CategorieDon.nourriture.fond(categories);
+```
+
+| Catégorie | Fond | Contenu |
 |---|---|---|
-| Alimentation / Nourriture | `primaryContainer` `#2D6A4F` | `onPrimaryContainer` `#A8E7C5` |
-| Vêtements | `secondaryContainer` `#FFAB69` | `onSecondaryContainer` `#783D01` |
-| Objets & Matériel | `tertiaryContainer` `#775B06` | `onTertiaryContainer` `#FCD579` |
+| Alimentation | `#2D6A4F` | `#A8E7C5` |
+| Vêtements | `#FFAB69` | `#783D01` |
+| Objets & Matériel | `#775B06` | `#FCD579` |
+
+### Composants partagés
+
+Le design system vit dans `lib/shared/widgets/`. **Ne pas réécrire ces éléments à la main dans un écran** : les corriger ici les corrige partout.
+
+| Dossier | Composants |
+|---|---|
+| `boutons/` | `PartagePrimaryButton` (états repos → chargement → succès), `PartageSecondaryButton` |
+| `saisie/` | `SoftWellField` |
+| `controles/` | `SegmentedToggle<T>` |
+| `indicateurs/` | `CategoryChip`, `StatusBadge` |
+| `cartes/` | `DonCard` (grille 2 colonnes), `DonListTile` (liste 1 colonne), `DonCardSkeleton` |
+| `structure/` | `PartageAppBar` (`.marque()` / `.retour()` / `.titre()`), `PartageBottomNav`, `CoquillePrincipale`, `EmptyState`, `OfflineBanner` |
+| `carte/` | `DonMarker` |
+| `medias/` | `PhotoDon` (cache + `memCacheWidth` + repli) |
+| `effets/` | `EchelleAuTap` |
+
+`ImpactStatCard` n'existe pas : les statistiques d'impact sont reportées en v1.1.
+
+**Galerie de validation** : `/debug/design-system`, accessible en flavor `dev` par l'icône palette de l'écran Explorer. Elle présente tous les composants avec une bascule clair/sombre. **Tout nouveau composant partagé doit y être ajouté** — c'est le seul endroit où l'on peut le comparer aux PNG sans lancer un parcours complet.
+
+### Constantes métier
+
+`CategorieDon` et `StatutDon` (`lib/core/constants/`) portent le `code` échangé avec l'API. **Ne pas modifier ces codes sans synchroniser `partage-api`.** Les deux enums retombent sur une valeur par défaut si l'API renvoie un code inconnu : un don doit rester affichable même si le backend prend de l'avance sur l'application.
+
+`Formatage` (`lib/core/utils/`) centralise la mise en forme française. La distance est arrondie à 50 m sous le kilomètre — afficher « 347 m » suggérerait une précision que la localisation floutée n'a pas.
 
 ---
 
