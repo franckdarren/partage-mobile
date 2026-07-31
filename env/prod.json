@@ -1,0 +1,4 @@
+{
+  "ENVIRONNEMENT": "prod",
+  "URL_API": "https://api.partageplus.org/api/v1"
+}

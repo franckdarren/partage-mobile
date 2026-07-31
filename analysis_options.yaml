@@ -1,28 +1,60 @@
-# This file configures the analyzer, which statically analyzes Dart code to
-# check for errors, warnings, and lints.
+# Configuration de l'analyse statique — Partage+
 #
-# The issues identified by the analyzer are surfaced in the UI of Dart-enabled
-# IDEs (https://dart.dev/tools#ides-and-editors). The analyzer can also be
-# invoked from the command line by running `flutter analyze`.
+# Base : flutter_lints (recommandations officielles Flutter).
+# Les règles ajoutées ci-dessous traduisent les conventions de CLAUDE.md
+# § Conventions de code et § Performance.
+#
+# Documentation : https://dart.dev/tools/analysis
 
-# The following line activates a set of recommended lints for Flutter apps,
-# packages, and plugins designed to encourage good coding practices.
 include: package:flutter_lints/flutter.yaml
 
-linter:
-  # The lint rules applied to this project can be customized in the
-  # section below to disable rules from the `package:flutter_lints/flutter.yaml`
-  # included above or to enable additional rules. A list of all available lints
-  # and their documentation is published at https://dart.dev/lints.
-  #
-  # Instead of disabling a lint rule for the entire project in the
-  # section below, it can also be suppressed for a single line of code
-  # or a specific dart file by using the `// ignore: name_of_lint` and
-  # `// ignore_for_file: name_of_lint` syntax on the line or in the file
-  # producing the lint.
-  rules:
-    # avoid_print: false  # Uncomment to disable the `avoid_print` rule
-    # prefer_single_quotes: true  # Uncomment to enable the `prefer_single_quotes` rule
+analyzer:
+  errors:
+    # Une règle de style violée doit casser la CI, pas se noyer dans le bruit.
+    prefer_const_constructors: error
+    avoid_print: error
+    # Un TODO sans suivi est un oubli en puissance : toléré, mais visible.
+    todo: info
 
-# Additional information about this file can be found at
-# https://dart.dev/guides/language/analysis-options
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "build/**"
+
+linter:
+  rules:
+    # --- Performance (CLAUDE.md § Performance) -----------------------------
+    # Les `const` évitent des rebuilds inutiles : critique sur les appareils
+    # bas de gamme visés par le projet.
+    - prefer_const_constructors
+    - prefer_const_constructors_in_immutables
+    - prefer_const_declarations
+    - prefer_const_literals_to_create_immutables
+    - avoid_unnecessary_containers
+    - sized_box_for_whitespace
+
+    # --- Lisibilité et cohérence -------------------------------------------
+    - require_trailing_commas
+    - always_declare_return_types
+    - prefer_single_quotes
+    - directives_ordering
+    - sort_child_properties_last
+    - unnecessary_parenthesis
+    - use_super_parameters
+
+    # --- Robustesse (connexions instables attendues) -----------------------
+    # `print` en production fuite des données et pollue les logs :
+    # passer par le logger applicatif.
+    - avoid_print
+    - unawaited_futures
+    - avoid_slow_async_io
+    - cancel_subscriptions
+    - close_sinks
+
+    # --- Sécurité et justesse ----------------------------------------------
+    - avoid_dynamic_calls
+    - avoid_type_to_string
+    - literal_only_boolean_expressions
+    - no_adjacent_strings_in_list
+    - throw_in_finally
+    - use_build_context_synchronously

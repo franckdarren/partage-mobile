@@ -1,6 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Requis en build release : Flutter n'ajoute INTERNET qu'aux manifests
+         debug et profile. Sans cette ligne, l'app compile mais aucun appel
+         API n'aboutit une fois publiée. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
     <application
-        android:label="partage"
+        android:label="@string/app_name"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

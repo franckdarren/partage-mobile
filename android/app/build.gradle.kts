@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.partage"
+    namespace = "org.partageplus.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -14,22 +14,52 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    buildFeatures {
+        // AGP 8 désactive resValues par défaut. Requis par les `resValue`
+        // des flavors ci-dessous, qui définissent le nom affiché de l'app.
+        resValues = true
+    }
+
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.partage"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
+        applicationId = "org.partageplus.app"
+        // flutter.minSdkVersion vaut 24 (Android 7.0) sur Flutter 3.44.
+        // Suffisant pour flutter_secure_storage et geolocator, et compatible
+        // avec les appareils bas de gamme visés : inutile de le surcharger.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
 
+    // Flavors dev / prod : deux applicationId distincts pour permettre
+    // l'installation simultanée des deux environnements sur un même appareil.
+    flavorDimensions += "environnement"
+
+    productFlavors {
+        create("dev") {
+            dimension = "environnement"
+            applicationIdSuffix = ".dev"
+            versionNameSuffix = "-dev"
+            resValue("string", "app_name", "Partage+ (dev)")
+        }
+        create("prod") {
+            dimension = "environnement"
+            resValue("string", "app_name", "Partage+")
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
+            // TODO(Phase 12) : keystore de release + key.properties hors dépôt.
+            // Signature avec les clés de debug pour l'instant, afin que
+            // `flutter run --release` fonctionne.
             signingConfig = signingConfigs.getByName("debug")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
 }

@@ -43,3 +43,17 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Signature de release (Phase 12) — ne doit JAMAIS être versionnée
+/android/key.properties
+**/*.jks
+**/*.keystore
+
+# Code généré par build_runner : régénérable via
+#   dart run build_runner build
+**/*.freezed.dart
+**/*.g.dart
+
+# Configuration Firebase (Phase 9) — propre à chaque environnement
+/android/app/google-services.json
+/ios/Runner/GoogleService-Info.plist
